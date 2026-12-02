@@ -1,0 +1,1291 @@
+% ============================================================
+% VETORES, ESPAÇOS VETORIAIS E MATRIZES
+% Curso: Matemática / Álgebra Linear para Computação
+% Aplicações posteriores em Jogos e Machine Learning
+% ============================================================
+
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme[
+  progressbar=frametitle,
+  numbering=fraction
+]{metropolis}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{listings}
+
+% ------------------------------------------------------------
+% Configurações para evitar conteúdo cortado
+% ------------------------------------------------------------
+
+\setbeamersize{
+  text margin left=0.65cm,
+  text margin right=0.65cm
+}
+
+\setlength{\abovedisplayskip}{1pt}
+\setlength{\belowdisplayskip}{1pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{1pt}
+
+\setbeamerfont{normal text}{size=\small}
+\setbeamerfont{title}{size=\large}
+\setbeamerfont{subtitle}{size=\small}
+\setbeamertemplate{itemize/enumerate body begin}{\small}
+\setbeamertemplate{itemize/enumerate subbody begin}{\small}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rn}{\mathbb{R}^n}
+\newcommand{\Rm}{\mathbb{R}^m}
+\newcommand{\Rp}{\mathbb{R}^p}
+\newcommand{\vet}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\bm{#1}}
+\newcommand{\norma}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\posto}{\operatorname{posto}}
+\newcommand{\nul}{\operatorname{nul}}
+\newcommand{\spanv}[1]{\operatorname{span}\left\{#1\right\}}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize,
+  frame=single,
+  breaklines=true,
+  showstringspaces=false
+}
+
+\title{Vetores, Espaços Vetoriais e Matrizes}
+\subtitle{Uma introdução formal à Álgebra Linear com aplicações em Computação}
+\author{Matemática Aplicada à Computação}
+\date{}
+
+\begin{document}
+
+% ============================================================
+\begin{frame}[plain]
+\vfill
+\begin{center}
+{\LARGE\bfseries Vetores, Espaços Vetoriais e Matrizes}\par
+\vspace{0.25cm}
+{\large Uma introdução formal à Álgebra Linear com aplicações em Computação}\par
+\vspace{0.55cm}
+{\normalsize Matemática Aplicada à Computação}\par
+\end{center}
+\vfill
+\end{frame}
+
+% ============================================================
+\section{Matrizes}
+% ============================================================
+
+\begin{frame}{Definição de matriz}
+Uma matriz real $m\times n$ é uma coleção de números organizada em $m$ linhas e $n$ colunas:
+
+\[
+A=
+\begin{bmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&\ddots&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{bmatrix}.
+\]
+
+Escrevemos:
+
+\[
+A\in M_{m\times n}(\R).
+\]
+
+O elemento $a_{ij}$ está na linha $i$ e coluna $j$.
+\end{frame}
+
+\begin{frame}[shrink=8]{Exemplo de matriz}
+Considere:
+
+\[
+A=
+\begin{bmatrix}
+1&-2&4\\
+0&3&5
+\end{bmatrix}.
+\]
+
+Então:
+
+\[
+A\in M_{2\times3}(\R).
+\]
+
+Temos:
+
+\[
+a_{11}=1,
+\quad
+a_{12}=-2,
+\quad
+a_{23}=5.
+\]
+
+O número de linhas é $2$ e o número de colunas é $3$.
+\end{frame}
+
+\begin{frame}[shrink=8]{Linhas e colunas como vetores}
+Podemos escrever uma matriz por suas linhas:
+
+\[
+A=
+\begin{bmatrix}
+\vet{r}_1^T\\
+\vet{r}_2^T\\
+\vdots\\
+\vet{r}_m^T
+\end{bmatrix}
+\]
+
+ou por suas colunas:
+
+\[
+A=
+\begin{bmatrix}
+\vert&\vert&&\vert\\
+\vet{c}_1&\vet{c}_2&\cdots&\vet{c}_n\\
+\vert&\vert&&\vert
+\end{bmatrix}.
+\]
+
+Essa segunda interpretação é fundamental para entender o produto matriz-vetor.
+\end{frame}
+
+\begin{frame}[shrink=8]{Matriz nula e matriz identidade}
+A matriz nula é:
+
+\[
+0_{m\times n}
+=
+\begin{bmatrix}
+0&\cdots&0\\
+\vdots&\ddots&\vdots\\
+0&\cdots&0
+\end{bmatrix}.
+\]
+
+A matriz identidade de ordem $n$ é:
+
+\[
+I_n=
+\begin{bmatrix}
+1&0&\cdots&0\\
+0&1&\cdots&0\\
+\vdots&\vdots&\ddots&\vdots\\
+0&0&\cdots&1
+\end{bmatrix}.
+\]
+
+Ela satisfaz:
+
+\[
+I_n\vet{x}=\vet{x}.
+\]
+\end{frame}
+
+\begin{frame}[shrink=8]{Matrizes diagonais}
+Uma matriz quadrada é diagonal quando:
+
+\[
+a_{ij}=0
+\qquad
+\text{para }i\neq j.
+\]
+
+Exemplo:
+
+\[
+D=
+\begin{bmatrix}
+2&0&0\\
+0&5&0\\
+0&0&-1
+\end{bmatrix}.
+\]
+
+As matrizes diagonais são particularmente importantes porque sua ação sobre um vetor é simples:
+
+\[
+D
+\begin{bmatrix}
+x_1\\x_2\\x_3
+\end{bmatrix}
+=
+\begin{bmatrix}
+2x_1\\5x_2\\-x_3
+\end{bmatrix}.
+\]
+\end{frame}
+
+\begin{frame}[shrink=8]{Transposta}
+Se
+
+\[
+A=
+\begin{bmatrix}
+1&2&3\\
+4&5&6
+\end{bmatrix},
+\]
+
+então:
+
+\[
+A^T=
+\begin{bmatrix}
+1&4\\
+2&5\\
+3&6
+\end{bmatrix}.
+\]
+
+A transposição troca linhas por colunas.
+
+Temos:
+
+\[
+(A^T)^T=A.
+\]
+
+E, para matrizes compatíveis:
+
+\[
+(AB)^T=B^TA^T.
+\]
+\end{frame}
+
+% ============================================================
+\section{Operações com matrizes}
+% ============================================================
+
+\begin{frame}{Igualdade de matrizes}
+Duas matrizes são iguais quando:
+
+\begin{enumerate}
+    \item possuem a mesma dimensão;
+    \item todos os elementos correspondentes são iguais.
+\end{enumerate}
+
+Assim:
+
+\[
+A=B
+\iff
+a_{ij}=b_{ij}
+\quad
+\text{para todos }i,j.
+\]
+\end{frame}
+
+\begin{frame}[shrink=8]{Soma de matrizes}
+A soma é definida somente para matrizes de mesma dimensão.
+
+Se
+
+\[
+A=(a_{ij}),
+\qquad
+B=(b_{ij}),
+\]
+
+então:
+
+\[
+A+B=(a_{ij}+b_{ij}).
+\]
+
+Exemplo:
+
+\[
+\begin{bmatrix}
+1&2\\
+3&4
+\end{bmatrix}
++
+\begin{bmatrix}
+5&6\\
+7&8
+\end{bmatrix}
+=
+\begin{bmatrix}
+6&8\\
+10&12
+\end{bmatrix}.
+\]
+\end{frame}
+
+\begin{frame}[shrink=8]{Multiplicação por escalar}
+Para $\alpha\in\R$:
+
+\[
+\alpha A
+=
+(\alpha a_{ij}).
+\]
+
+Exemplo:
+
+\[
+-2
+\begin{bmatrix}
+1&-3\\
+2&4
+\end{bmatrix}
+=
+\begin{bmatrix}
+-2&6\\
+-4&-8
+\end{bmatrix}.
+\]
+
+Assim, $M_{m\times n}(\R)$ também é um espaço vetorial.
+\end{frame}
+
+\begin{frame}[shrink=12]{Produto matriz--vetor}
+Se
+$A\in M_{m\times n}(\R)$
+e
+$
+\vet{x}\in\Rn,
+$ então
+$A\vet{x}\in\Rm$.
+
+
+Se
+
+\[
+A=
+\begin{bmatrix}
+\vert&\vert&&\vert\\
+\vet{c}_1&\vet{c}_2&\cdots&\vet{c}_n\\
+\vert&\vert&&\vert
+\end{bmatrix},
+\]
+
+então:
+
+\[
+A\vet{x}
+=
+x_1\vet{c}_1+\cdots+x_n\vet{c}_n.
+\]
+
+\begin{alertblock}{Resultado fundamental}
+O produto matriz--vetor é uma combinação linear das colunas da matriz.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}[shrink=8]{Exemplo: produto matriz--vetor}
+\[
+A=
+\begin{bmatrix}
+1&2\\
+3&4
+\end{bmatrix},
+\qquad
+\vet{x}=
+\begin{bmatrix}
+5\\1
+\end{bmatrix}.
+\]
+
+Então:
+
+\[
+A\vet{x}
+=
+5
+\begin{bmatrix}
+1\\3
+\end{bmatrix}
++
+1
+\begin{bmatrix}
+2\\4
+\end{bmatrix}.
+\]
+
+Logo:
+
+\[
+A\vet{x}
+=
+\begin{bmatrix}
+7\\19
+\end{bmatrix}.
+\]
+
+O resultado está no espaço gerado pelas colunas de $A$.
+\end{frame}
+
+\begin{frame}[shrink=8]{Produto de matrizes}
+Se
+
+\[
+A\in M_{m\times n}(\R)
+\quad\text{e}\quad
+B\in M_{n\times p}(\R),
+\]
+
+então
+
+\[
+AB\in M_{m\times p}(\R).
+\]
+
+O elemento $ij$ é:
+
+\[
+(AB)_{ij}
+=
+\sum_{k=1}^{n}a_{ik}b_{kj}.
+\]
+
+Cada elemento é um produto interno entre uma linha de $A$ e uma coluna de $B$.
+\end{frame}
+
+\begin{frame}{Exemplo de produto de matrizes}
+\[
+A=
+\begin{bmatrix}
+1&2\\
+3&4
+\end{bmatrix},
+\qquad
+B=
+\begin{bmatrix}
+5&6\\
+7&8
+\end{bmatrix}.
+\]
+
+Então:
+
+\[
+AB=
+\begin{bmatrix}
+1(5)+2(7)&1(6)+2(8)\\
+3(5)+4(7)&3(6)+4(8)
+\end{bmatrix}
+\]
+
+\[
+=
+\begin{bmatrix}
+19&22\\
+43&50
+\end{bmatrix}.
+\]
+\end{frame}
+
+\begin{frame}[shrink=8]{A multiplicação matricial não é comutativa}
+Em geral:
+
+\[
+AB\neq BA.
+\]
+
+Além disso, pode acontecer de:
+
+\[
+AB
+\]
+
+estar definido enquanto
+
+\[
+BA
+\]
+
+nem sequer estiver definido.
+
+\begin{alertblock}{Consequência}
+A ordem das matrizes em uma expressão matricial é matematicamente relevante.
+\end{alertblock}
+\end{frame}
+
+% ============================================================
+\section{Matrizes como transformações lineares}
+% ============================================================
+
+\begin{frame}[shrink=12]{Transformação linear}
+Sejam $V$ e $W$ espaços vetoriais.
+
+Uma função
+
+\[
+T:V\to W
+\]
+
+é linear quando:
+
+\[
+T(\vet{u}+\vet{v})
+=
+T(\vet{u})+T(\vet{v})
+\]
+
+e
+
+\[
+T(\alpha\vet{u})
+=
+\alpha T(\vet{u}).
+\]
+
+Equivalentemente:
+
+\[
+T(\alpha\vet{u}+\beta\vet{v})
+=
+\alpha T(\vet{u})+\beta T(\vet{v}).
+\]
+\end{frame}
+
+\begin{frame}[shrink=12]{Exemplo de transformação linear}
+Considere:
+
+\[
+T:\R^2\to\R^2
+\]
+
+definida por
+
+\[
+T
+\begin{pmatrix}
+x\\y
+\end{pmatrix}
+=
+\begin{pmatrix}
+2x\\
+3y
+\end{pmatrix}.
+\]
+
+Sua matriz na base canônica é:
+
+\[
+A=
+\begin{bmatrix}
+2&0\\
+0&3
+\end{bmatrix}.
+\]
+
+Portanto:
+
+\[
+T(\vet{x})=A\vet{x}.
+\]
+\end{frame}
+
+\begin{frame}[shrink=15]{Matriz de uma transformação linear}
+Se
+
+\[
+T:\Rn\to\Rm
+\]
+
+é linear, então existe uma matriz
+
+\[
+A\in M_{m\times n}(\R)
+\]
+
+tal que
+
+\[
+T(\vet{x})=A\vet{x}.
+\]
+
+Além disso, as colunas de $A$ são:
+
+\[
+A=
+\begin{bmatrix}
+\vert&\vert&&\vert\\
+T(\vet{e}_1)&T(\vet{e}_2)&\cdots&T(\vet{e}_n)\\
+\vert&\vert&&\vert
+\end{bmatrix}.
+\]
+
+A transformação é completamente determinada por sua ação sobre uma base.
+\end{frame}
+
+\begin{frame}[shrink=15]{Composição de transformações}
+Se:
+
+\[
+T(\vet{x})=A\vet{x}
+\]
+
+e
+
+\[
+S(\vet{x})=B\vet{x},
+\]
+
+então a composição $S\circ T$ é:
+
+\[
+(S\circ T)(\vet{x})
+=
+B(A\vet{x})
+=
+(BA)\vet{x}.
+\]
+
+Logo:
+
+\[
+\boxed{
+[S\circ T]=BA
+}
+\]
+
+na base considerada.
+
+\begin{alertblock}{Atenção}
+A ordem da composição corresponde à ordem inversa de leitura dos fatores.
+\end{alertblock}
+\end{frame}
+
+% ============================================================
+\section{Núcleo, imagem e posto}
+% ============================================================
+
+\begin{frame}[shrink=10]{Núcleo}
+Para uma transformação linear
+
+\[
+T:V\to W,
+\]
+
+o núcleo é:
+
+\[
+\ker(T)
+=
+\{\vet{v}\in V:T(\vet{v})=\vet{0}\}.
+\]
+
+Se
+
+\[
+T(\vet{x})=A\vet{x},
+\]
+
+então:
+
+\[
+\ker(T)
+=
+\{\vet{x}:A\vet{x}=\vet{0}\}.
+\]
+
+O núcleo é sempre um subespaço do domínio.
+\end{frame}
+
+\begin{frame}[shrink=8]{Imagem}
+A imagem de $T$ é:
+
+\[
+\operatorname{Im}(T)
+=
+\{T(\vet{v}):\vet{v}\in V\}.
+\]
+
+Para:
+
+\[
+T(\vet{x})=A\vet{x},
+\]
+
+a imagem é o espaço gerado pelas colunas de $A$:
+
+\[
+\operatorname{Im}(T)
+=
+\spanv{\vet{c}_1,\ldots,\vet{c}_n}.
+\]
+
+Assim, a imagem coincide com o espaço coluna da matriz.
+\end{frame}
+
+\begin{frame}{Posto}
+O posto de uma matriz é a dimensão de seu espaço coluna:
+
+\[
+\posto(A)
+=
+\dim(\operatorname{Im}(T)).
+\]
+
+Equivalentemente:
+
+\[
+\posto(A)
+=
+\text{número máximo de colunas linearmente independentes}.
+\]
+
+O posto mede quantas direções independentes sobrevivem à transformação.
+\end{frame}
+
+\begin{frame}[shrink=8]{Teorema posto--nulidade}
+Para uma transformação linear
+
+\[
+T:\Rn\to\Rm,
+\]
+
+temos:
+
+\[
+\boxed{
+\dim(\ker T)+\dim(\operatorname{Im}T)=n
+}
+\]
+
+ou, para uma matriz $A\in M_{m\times n}(\R)$,
+
+\[
+\boxed{
+\nul(A)+\posto(A)=n.
+}
+\]
+
+Esse resultado conecta diretamente o núcleo, a imagem e a dimensão do domínio.
+\end{frame}
+
+% ============================================================
+\section{Sistemas lineares}
+% ============================================================
+
+\begin{frame}[shrink=8]{Sistema linear na forma matricial}
+Considere:
+
+\[
+\begin{cases}
+2x+y=5\\
+x-y=1
+\end{cases}.
+\]
+
+Podemos escrever:
+
+\[
+\begin{bmatrix}
+2&1\\
+1&-1
+\end{bmatrix}
+\begin{bmatrix}
+x\\y
+\end{bmatrix}
+=
+\begin{bmatrix}
+5\\1
+\end{bmatrix}.
+\]
+
+Em geral:
+
+\[
+A\vet{x}=\vet{b}.
+\]
+
+Resolver o sistema significa encontrar $\vet{x}$ que satisfaz essa igualdade.
+\end{frame}
+
+\begin{frame}{Interpretação geométrica}
+Em $\R^2$, cada equação linear representa uma reta.
+
+As possibilidades são:
+
+\begin{itemize}
+    \item uma única interseção;
+    \item nenhuma interseção;
+    \item infinitas interseções.
+\end{itemize}
+
+Algebricamente, isso corresponde aos diferentes comportamentos do sistema $A\vet{x}=\vet{b}$.
+\end{frame}
+
+\begin{frame}{Eliminação de Gauss}
+Para resolver sistemas lineares, podemos aplicar operações elementares às linhas:
+
+\begin{enumerate}
+    \item trocar duas linhas;
+    \item multiplicar uma linha por escalar não nulo;
+    \item adicionar a uma linha um múltiplo de outra.
+\end{enumerate}
+
+Essas operações preservam o conjunto de soluções do sistema.
+\end{frame}
+
+% ============================================================
+\section{Determinante e inversa}
+% ============================================================
+
+\begin{frame}[shrink=8]{Determinante de uma matriz $2\times2$}
+Se:
+
+\[
+A=
+\begin{bmatrix}
+a&b\\
+c&d
+\end{bmatrix},
+\]
+
+então:
+
+\[
+\det(A)=ad-bc.
+\]
+
+Exemplo:
+
+\[
+\det
+\begin{bmatrix}
+2&3\\
+1&4
+\end{bmatrix}
+=
+8-3=5.
+\]
+\end{frame}
+
+\begin{frame}[shrink=8]{Invertibilidade}
+Para uma matriz quadrada $A$:
+
+\[
+A^{-1}A=AA^{-1}=I
+\]
+
+quando a inversa existe.
+
+Uma condição fundamental é:
+
+\[
+\boxed{
+A\text{ é invertível}
+\iff
+\det(A)\neq0.
+}
+\]
+
+Equivalentemente:
+
+\[
+A\vet{x}=\vet{0}
+\]
+
+possui apenas a solução trivial.
+\end{frame}
+
+\begin{frame}[shrink=8]{Fórmula da inversa $2\times2$}
+Para
+
+\[
+A=
+\begin{bmatrix}
+a&b\\
+c&d
+\end{bmatrix},
+\]
+
+com
+
+\[
+ad-bc\neq0,
+\]
+
+temos:
+
+\[
+A^{-1}
+=
+\frac{1}{ad-bc}
+\begin{bmatrix}
+d&-b\\
+-c&a
+\end{bmatrix}.
+\]
+
+A fórmula é útil para matrizes pequenas; para computação numérica, métodos específicos são preferíveis.
+\end{frame}
+
+% ============================================================
+\section{Aplicações em Computação}
+% ============================================================
+
+\begin{frame}[shrink=8]{Vetores em jogos}
+Uma posição em um jogo 2D pode ser:
+
+\[
+\vet{p}=
+\begin{bmatrix}
+x\\y
+\end{bmatrix}.
+\]
+
+Uma velocidade:
+
+\[
+\vet{v}=
+\begin{bmatrix}
+v_x\\v_y
+\end{bmatrix}.
+\]
+
+Uma atualização simples é:
+
+\[
+\vet{p}_{t+\Delta t}
+=
+\vet{p}_t+\Delta t\,\vet{v}.
+\]
+
+Aqui a matemática é exatamente a operação de soma e multiplicação por escalar em $\R^2$.
+\end{frame}
+
+\begin{frame}[shrink=8]{Direção de movimento}
+Dadas as posições:
+
+\[
+\vet{p}_{\text{NPC}}
+=
+\begin{bmatrix}
+4\\2
+\end{bmatrix},
+\qquad
+\vet{p}_{\text{alvo}}
+=
+\begin{bmatrix}
+10\\10
+\end{bmatrix},
+\]
+
+o vetor direção é:
+
+\[
+\vet{d}
+=
+\vet{p}_{\text{alvo}}
+-
+\vet{p}_{\text{NPC}}
+=
+\begin{bmatrix}
+6\\8
+\end{bmatrix}.
+\]
+
+A direção unitária é:
+
+\[
+\hat{\vet{d}}
+=
+\frac{\vet{d}}{\norma{\vet{d}}}
+=
+\begin{bmatrix}
+0.6\\0.8
+\end{bmatrix}.
+\]
+\end{frame}
+
+\begin{frame}{Campo de visão}
+Se $\hat{\vet{f}}$ é a direção para a qual o personagem olha e $\hat{\vet{d}}$ é a direção do alvo:
+
+\[
+\hat{\vet{f}}\cdot\hat{\vet{d}}
+=
+\cos\theta.
+\]
+
+Assim, comparar o produto escalar com um limiar permite decidir se o alvo está dentro de determinado campo de visão.
+
+\begin{block}{Conceitos envolvidos}
+Produto interno + norma + ângulo + vetores unitários.
+\end{block}
+\end{frame}
+
+\begin{frame}[shrink=8]{Transformações geométricas}
+Uma transformação linear pode representar:
+
+\begin{itemize}
+    \item escala;
+    \item rotação;
+    \item reflexão;
+    \item cisalhamento.
+\end{itemize}
+
+Exemplo de escala:
+
+\[
+S=
+\begin{bmatrix}
+s_x&0\\
+0&s_y
+\end{bmatrix}.
+\]
+
+Exemplo de rotação:
+
+\[
+R(\theta)=
+\begin{bmatrix}
+\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta
+\end{bmatrix}.
+\]
+\end{frame}
+
+\begin{frame}[shrink=12]{Matrizes em Machine Learning}
+Considere $n$ exemplos e $p$ atributos.
+
+Organizamos os dados como:
+
+\[
+X\in M_{n\times p}(\R).
+\]
+
+Uma linha corresponde a um exemplo:
+
+\[
+\vet{x}_i^T.
+\]
+
+Uma coluna corresponde a um atributo.
+
+Assim:
+
+\[
+X=
+\begin{bmatrix}
+- & \vet{x}_1^T & -\\
+- & \vet{x}_2^T & -\\
+&\vdots&\\
+- & \vet{x}_n^T & -
+\end{bmatrix}.
+\]
+\end{frame}
+
+\begin{frame}[shrink=12]{Regressão linear}
+Na regressão linear:
+
+\[
+\hat{\vet{y}}
+=
+X\vet{w}.
+\]
+
+Se:
+
+\[
+X\in M_{n\times p}(\R),
+\qquad
+\vet{w}\in\Rp,
+\]
+
+então:
+
+\[
+\hat{\vet{y}}\in\Rn.
+\]
+
+Cada componente é:
+
+\[
+\hat{y}_i
+=
+\vet{x}_i^T\vet{w}.
+\]
+
+Uma única multiplicação matricial produz as previsões de todos os exemplos.
+\end{frame}
+
+\begin{frame}[shrink=10]{Redes neurais}
+Uma camada de uma rede neural pode ser escrita como:
+
+\[
+\vet{z}
+=
+W\vet{x}+\vet{b}.
+\]
+
+Depois:
+
+\[
+\vet{a}=f(\vet{z}).
+\]
+
+Em cada camada aparecem:
+\begin{itemize}
+    \item vetor de entrada;
+    \item matriz de pesos;
+    \item vetor de bias;
+    \item função de ativação.
+\end{itemize}
+
+A álgebra linear fornece a estrutura matemática do cálculo.
+\end{frame}
+
+% ============================================================
+\section{Síntese conceitual}
+% ============================================================
+
+\begin{frame}[shrink=10]{Da definição à aplicação}
+\begin{center}
+\Large
+\[
+\boxed{\text{Vetores}}
+\;\longrightarrow\;
+\boxed{\text{Combinações lineares}}
+\;\longrightarrow\;
+\boxed{\text{Base e dimensão}}
+\]
+\vspace{0.1cm}
+\[
+\Downarrow
+\]
+\[
+\boxed{\text{Transformações lineares}}
+\;\longrightarrow\;
+\boxed{\text{Matrizes}}
+\]
+\vspace{0.1cm}
+\[
+\Downarrow
+\]
+\[
+\boxed{\text{Computação gráfica e Machine Learning}}
+\]
+\end{center}
+\end{frame}
+
+\begin{frame}{Resumo}
+\begin{itemize}
+    \item Um vetor em $\Rn$ possui $n$ componentes.
+    \item $\Rn$ é um espaço vetorial sobre $\R$.
+    \item Combinações lineares geram subespaços.
+    \item Uma base é um conjunto gerador linearmente independente.
+    \item A dimensão é o número de elementos de uma base.
+    \item O produto interno permite definir norma, distância e ortogonalidade.
+    \item Matrizes pertencem a espaços vetoriais próprios.
+    \item O produto matriz--vetor é uma combinação linear das colunas.
+    \item Matrizes representam transformações lineares entre espaços de dimensão finita.
+    \item Jogos e Machine Learning utilizam esses conceitos de forma sistemática.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exercício conceitual}
+Considere:
+
+\[
+\vet{v}_1=
+\begin{bmatrix}
+1\\1\\0
+\end{bmatrix},
+\quad
+\vet{v}_2=
+\begin{bmatrix}
+1\\0\\1
+\end{bmatrix},
+\quad
+\vet{v}_3=
+\begin{bmatrix}
+0\\1\\1
+\end{bmatrix}.
+\]
+
+Determine:
+
+\begin{enumerate}
+    \item se os vetores são linearmente independentes;
+    \item o espaço gerado por eles;
+    \item a dimensão desse espaço.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Exercício de matriz}
+Considere:
+
+\[
+A=
+\begin{bmatrix}
+1&2\\
+2&4
+\end{bmatrix}.
+\]
+
+Determine:
+
+\begin{enumerate}
+    \item $\det(A)$;
+    \item o posto de $A$;
+    \item se $A$ é invertível;
+    \item o núcleo de $A$;
+    \item a imagem de $A$.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Exercício aplicado}
+Em um jogo, a posição do jogador é $\vet{p}$ e a direção de movimento é $\hat{\vet{d}}$.
+
+Mostre matematicamente como:
+
+\begin{enumerate}
+    \item obter uma direção unitária a partir de dois pontos;
+    \item obter a velocidade para uma velocidade máxima $s$;
+    \item atualizar a posição após um intervalo $\Delta t$;
+    \item verificar, por produto interno, se um alvo está dentro do campo de visão.
+\end{enumerate}
+
+\begin{block}{Objetivo}
+Identificar quais estruturas de Álgebra Linear aparecem em cada etapa.
+\end{block}
+\end{frame}
+
+\begin{frame}[shrink=5]{Mensagem final}
+\begin{center}
+\Large
+\textbf{Álgebra Linear não é apenas uma coleção de fórmulas.}
+
+\vspace{0.2cm}
+
+\normalsize
+Ela fornece uma linguagem para:
+
+\[
+\boxed{
+\text{representar}
+\quad
+\text{combinar}
+\quad
+\text{transformar}
+\quad
+\text{analisar}
+}
+\]
+
+objetos matemáticos e dados computacionais.
+\end{center}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,1018 @@
+<!-- ================= TÍTULO ================= -->
+<section class="slide title-slide" data-title="Título">
+  <div class="body"><div class="in center">
+    <h1>Vetores, Espaços Vetoriais e Matrizes</h1>
+    <p class="sub">Uma introdução formal à Álgebra Linear com aplicações em Computação</p>
+    <div class="rule"></div>
+    <p class="auth">Matemática Aplicada à Computação</p>
+  </div></div>
+</section>
+
+<!-- ================= MATRIZES ================= -->
+<section class="slide sec-slide" data-sec="Matrizes"></section>
+
+<section class="slide" data-title="Definição de matriz">
+  <header class="ft">Definição de matriz</header>
+  <div class="body"><div class="in">
+    <p>Uma matriz real $m\times n$ é uma coleção de números organizada em $m$ linhas e $n$ colunas:</p>
+    \[ A= \begin{bmatrix} a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&\ddots&\vdots\\ a_{m1}&a_{m2}&\cdots&a_{mn} \end{bmatrix}. \]
+    <p>Escrevemos:</p>
+    \[ A\in M_{m\times n}(\R). \]
+    <p>O elemento $a_{ij}$ está na linha $i$ e coluna $j$.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Exemplo de matriz">
+  <header class="ft">Exemplo de matriz</header>
+  <div class="body"><div class="in">
+    <p>Considere:</p>
+    \[ A= \begin{bmatrix} 1&-2&4\\ 0&3&5 \end{bmatrix}. \]
+    <p>Então:</p>
+    \[ A\in M_{2\times3}(\R). \]
+    <p>Temos:</p>
+    \[ a_{11}=1, \quad a_{12}=-2, \quad a_{23}=5. \]
+    <p>O número de linhas é $2$ e o número de colunas é $3$.</p>
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="elementos" data-title="Percorrendo os elementos de A">
+  <header class="ft">Percorrendo os elementos de $A$<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb dombox" style="width:660px;height:470px"><span class="mat lg" data-mat style="--cols:3"></span><div class="ap"><i></i></div></div>
+    <div class="side">
+      <p class="ro lg" data-cap></p>
+      <p data-sub></p>
+      <p class="t-mut" style="font-size:19px">A linha destacada em azul tem índice $i$; a coluna em laranja, índice $j$. O elemento $a_{ij}$ fica no cruzamento.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Linhas e colunas como vetores">
+  <header class="ft">Linhas e colunas como vetores</header>
+  <div class="body"><div class="in">
+    <p>Podemos escrever uma matriz por suas linhas:</p>
+    \[ A= \begin{bmatrix} \vet{r}_1^T\\ \vet{r}_2^T\\ \vdots\\ \vet{r}_m^T \end{bmatrix} \]
+    <p>ou por suas colunas:</p>
+    \[ A= \begin{bmatrix} \vert&\vert&&\vert\\ \vet{c}_1&\vet{c}_2&\cdots&\vet{c}_n\\ \vert&\vert&&\vert \end{bmatrix}. \]
+    <p>Essa segunda interpretação é fundamental para entender o produto matriz-vetor.</p>
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="linhascolunas" data-title="A mesma matriz lida de duas formas">
+  <header class="ft">A mesma matriz lida de duas formas<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb" style="width:660px;height:470px"><div data-dm style="position:absolute;inset:0"></div><div class="ap"><i></i></div></div>
+    <div class="side">
+      <ol class="phases">
+        <li data-t="0">$A=\begin{bmatrix}1&-2&4\\0&3&5\end{bmatrix}\in M_{2\times3}(\R)$</li>
+        <li data-t="0.6">Por linhas: $\vet{r}_1^T=(1,-2,4)$ e $\vet{r}_2^T=(0,3,5)$, vetores de $\R^3$.</li>
+        <li data-t="4.8">Por colunas: $\vet{c}_1,\vet{c}_2,\vet{c}_3$, vetores de $\R^2$.</li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Matriz nula e matriz identidade">
+  <header class="ft">Matriz nula e matriz identidade</header>
+  <div class="body"><div class="in">
+    <p>A matriz nula é:</p>
+    \[ 0_{m\times n} = \begin{bmatrix} 0&\cdots&0\\ \vdots&\ddots&\vdots\\ 0&\cdots&0 \end{bmatrix}. \]
+    <p>A matriz identidade de ordem $n$ é:</p>
+    \[ I_n= \begin{bmatrix} 1&0&\cdots&0\\ 0&1&\cdots&0\\ \vdots&\vdots&\ddots&\vdots\\ 0&0&\cdots&1 \end{bmatrix}. \]
+    <p>Ela satisfaz:</p>
+    \[ I_n\vet{x}=\vet{x}. \]
+  </div></div>
+</section>
+
+<section class="slide" data-title="Matrizes diagonais">
+  <header class="ft">Matrizes diagonais</header>
+  <div class="body"><div class="in">
+    <p>Uma matriz quadrada é diagonal quando:</p>
+    \[ a_{ij}=0 \qquad \text{para }i\neq j. \]
+    <p>Exemplo:</p>
+    \[ D= \begin{bmatrix} 2&0&0\\ 0&5&0\\ 0&0&-1 \end{bmatrix}. \]
+    <p>As matrizes diagonais são particularmente importantes porque sua ação sobre um vetor é simples:</p>
+    \[ D \begin{bmatrix} x_1\\x_2\\x_3 \end{bmatrix} = \begin{bmatrix} 2x_1\\5x_2\\-x_3 \end{bmatrix}. \]
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="diagonal" data-title="D escala cada componente">
+  <header class="ft">$D$ escala cada componente separadamente<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="640" data-h="480"></canvas><div class="ap"><i></i></div></div>
+    <div class="side">
+      <p>\[ D\begin{bmatrix}1\\1\\1\end{bmatrix}=\begin{bmatrix}2&0&0\\0&5&0\\0&0&-1\end{bmatrix}\begin{bmatrix}1\\1\\1\end{bmatrix} \]</p>
+      <ol class="phases">
+        <li data-t="0">Começamos com $\vet{x}=(1,1,1)$.</li>
+        <li data-t="1">$x_1$ é multiplicado por $2$.</li>
+        <li data-t="2.4">$x_2$ é multiplicado por $5$.</li>
+        <li data-t="3.8">$x_3$ é multiplicado por $-1$: o sinal se inverte.</li>
+        <li data-t="5">$D\vet{x}=(2,5,-1)$. Nenhuma componente interfere na outra.</li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Transposta">
+  <header class="ft">Transposta</header>
+  <div class="body"><div class="in">
+    <p>Se</p>
+    \[ A= \begin{bmatrix} 1&2&3\\ 4&5&6 \end{bmatrix}, \]
+    <p>então:</p>
+    \[ A^T= \begin{bmatrix} 1&4\\ 2&5\\ 3&6 \end{bmatrix}. \]
+    <p>A transposição troca linhas por colunas.</p>
+    <p>Temos:</p>
+    \[ (A^T)^T=A. \]
+    <p>E, para matrizes compatíveis:</p>
+    \[ (AB)^T=B^TA^T. \]
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="transposta" data-title="Transpondo A passo a passo">
+  <header class="ft">Transpondo $A$<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb" style="width:660px;height:470px"><div data-dm style="position:absolute;inset:0"></div><div class="ap"><i></i></div></div>
+    <div class="side">
+      <ol class="phases">
+        <li data-t="0">$A\in M_{2\times3}(\R)$: a linha 1 em azul, a linha 2 em laranja.</li>
+        <li data-t="1">O elemento $a_{ij}$ vai para a posição $(j,i)$.</li>
+        <li data-t="2.6">As linhas de $A$ viraram as colunas de $A^T\in M_{3\times2}(\R)$.</li>
+        <li data-t="4.6">Transpondo de novo, voltamos a $A$: $(A^T)^T=A$.</li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= OPERAÇÕES ================= -->
+<section class="slide sec-slide" data-sec="Operações com matrizes"></section>
+
+<section class="slide" data-title="Igualdade de matrizes">
+  <header class="ft">Igualdade de matrizes</header>
+  <div class="body"><div class="in">
+    <p>Duas matrizes são iguais quando:</p>
+    <ol><li>possuem a mesma dimensão;</li><li>todos os elementos correspondentes são iguais.</li></ol>
+    <p>Assim:</p>
+    \[ A=B \iff a_{ij}=b_{ij} \quad \text{para todos }i,j. \]
+  </div></div>
+</section>
+
+<section class="slide" data-title="Soma de matrizes">
+  <header class="ft">Soma de matrizes</header>
+  <div class="body"><div class="in">
+    <p>A soma é definida somente para matrizes de mesma dimensão.</p>
+    <p>Se</p>
+    \[ A=(a_{ij}), \qquad B=(b_{ij}), \]
+    <p>então:</p>
+    \[ A+B=(a_{ij}+b_{ij}). \]
+    <p>Exemplo:</p>
+    \[ \begin{bmatrix} 1&2\\ 3&4 \end{bmatrix} + \begin{bmatrix} 5&6\\ 7&8 \end{bmatrix} = \begin{bmatrix} 6&8\\ 10&12 \end{bmatrix}. \]
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="soma" data-title="Soma elemento a elemento">
+  <header class="ft">Soma elemento a elemento<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag wide">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:34px">
+      <div style="display:flex;align-items:center;gap:26px;font-family:KaTeX_Main,serif;font-size:44px">
+        <span class="mat lg" data-a></span><span>+</span><span class="mat lg" data-b></span><span>=</span><span class="mat lg" data-c></span>
+      </div>
+      <p class="ro lg" data-cap style="min-height:1.4em;margin:0"></p>
+      <p style="margin:0;font-size:21px" class="t-mut">Cada posição $(i,j)$ só conversa com a mesma posição na outra matriz. Por isso as dimensões precisam coincidir.</p>
+      <div class="sb" style="width:520px;height:4px;border:none"><div class="ap"><i></i></div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Multiplicação por escalar">
+  <header class="ft">Multiplicação por escalar</header>
+  <div class="body"><div class="in">
+    <p>Para $\alpha\in\R$:</p>
+    \[ \alpha A = (\alpha a_{ij}). \]
+    <p>Exemplo:</p>
+    \[ -2 \begin{bmatrix} 1&-3\\ 2&4 \end{bmatrix} = \begin{bmatrix} -2&6\\ -4&-8 \end{bmatrix}. \]
+    <p>Assim, $M_{m\times n}(\R)$ também é um espaço vetorial.</p>
+  </div></div>
+</section>
+
+<section class="slide anim" data-lab="escalar" data-title="Experimente: varie α">
+  <header class="ft">Multiplicação por escalar: varie $\alpha$<span class="chip labc">interativo</span></header>
+  <div class="body"><div class="ag wide">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:30px">
+      <div style="display:flex;align-items:center;gap:22px;font-family:KaTeX_Main,serif;font-size:44px"><span data-av style="min-width:2.6em;text-align:right"></span><span class="mat lg" data-m0></span><span>=</span><span class="mat lg" data-m1></span></div>
+      <div class="lab-ui" style="width:560px">
+        <div class="ctl"><label><span>Escalar $\alpha$</span><output data-ao></output></label><input type="range" min="-3" max="3" step="0.5" value="-2" data-al aria-label="alfa"></div>
+        <div class="row" style="justify-content:center"><button class="lb primary" data-sweep>Animar $\alpha$ de $-3$ a $3$</button><button class="lb" data-ex>Exemplo do slide ($\alpha=-2$)</button></div>
+      </div>
+      <p class="t-mut" style="font-size:20px;margin:0">Cada elemento é multiplicado por $\alpha$. Com $\alpha=0$ obtemos a matriz nula; com $\alpha=1$, a própria matriz.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Produto matriz–vetor">
+  <header class="ft">Produto matriz–vetor</header>
+  <div class="body"><div class="in">
+    <p>Se $A\in M_{m\times n}(\R)$ e $\vet{x}\in\Rn,$ então $A\vet{x}\in\Rm$.</p>
+    <p>Se</p>
+    \[ A= \begin{bmatrix} \vert&\vert&&\vert\\ \vet{c}_1&\vet{c}_2&\cdots&\vet{c}_n\\ \vert&\vert&&\vert \end{bmatrix}, \]
+    <p>então:</p>
+    \[ A\vet{x} = x_1\vet{c}_1+\cdots+x_n\vet{c}_n. \]
+    <div class="block alert"><div class="bt">Resultado fundamental</div><div class="bb">O produto matriz–vetor é uma combinação linear das colunas da matriz.</div></div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Exemplo: produto matriz–vetor">
+  <header class="ft">Exemplo: produto matriz–vetor</header>
+  <div class="body"><div class="in">
+    \[ A= \begin{bmatrix} 1&2\\ 3&4 \end{bmatrix}, \qquad \vet{x}= \begin{bmatrix} 5\\1 \end{bmatrix}. \]
+    <p>Então:</p>
+    \[ A\vet{x} = 5 \begin{bmatrix} 1\\3 \end{bmatrix} + 1 \begin{bmatrix} 2\\4 \end{bmatrix}. \]
+    <p>Logo:</p>
+    \[ A\vet{x} = \begin{bmatrix} 7\\19 \end{bmatrix}. \]
+    <p>O resultado está no espaço gerado pelas colunas de $A$.</p>
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="matvec" data-title="Ax como soma de colunas">
+  <header class="ft">$A\vet{x}$ construído com as colunas<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="640" data-h="480"></canvas><div class="ap"><i></i></div></div>
+    <div class="side">
+      <p>\[ A=\begin{bmatrix} \color{#1F6FB2}1&\color{#EB811B}2\\ \color{#1F6FB2}3&\color{#EB811B}4\end{bmatrix},\quad \vet{x}=\begin{bmatrix}5\\1\end{bmatrix} \]</p>
+      <ol class="phases">
+        <li data-t="0">As colunas $\vet{c}_1=(1,3)$ e $\vet{c}_2=(2,4)$.</li>
+        <li data-t="1.2">Escalamos $\vet{c}_1$ por $x_1=5$: $(5,15)$.</li>
+        <li data-t="3.2">Somamos $x_2\vet{c}_2=(2,4)$ a partir da ponta.</li>
+        <li data-t="4.6">$A\vet{x}=(7,19)$, uma combinação linear das colunas.</li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide anim" data-lab="matvec" data-title="Experimente: Ax com outros pesos">
+  <header class="ft">Experimente: $A\vet{x}$ com outros pesos<span class="chip labc">interativo</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="640" data-h="480"></canvas></div>
+    <div class="side lab-ui">
+      <p style="margin:0">\[ A=\begin{bmatrix} \color{#1F6FB2}1&\color{#EB811B}2\\ \color{#1F6FB2}3&\color{#EB811B}4\end{bmatrix} \]</p>
+      <div class="ctl"><label><span>$x_1$ (peso de $\vet{c}_1$)</span><output data-o1></output></label><input type="range" min="-3" max="6" step="0.5" value="5" data-x1 aria-label="x1"></div>
+      <div class="ctl"><label><span>$x_2$ (peso de $\vet{c}_2$)</span><output data-o2></output></label><input type="range" min="-3" max="6" step="0.5" value="1" data-x2 aria-label="x2"></div>
+      <div class="row"><button class="lb primary" data-play>Animar a construção</button><button class="lb" data-ex>Exemplo do slide</button></div>
+      <div class="ro" data-ro></div>
+      <p class="t-mut" style="font-size:17px;margin:0">Seja qual for $\vet{x}$, o resultado fica no plano gerado por $\vet{c}_1$ e $\vet{c}_2$.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Produto de matrizes">
+  <header class="ft">Produto de matrizes</header>
+  <div class="body"><div class="in">
+    <p>Se</p>
+    \[ A\in M_{m\times n}(\R) \quad\text{e}\quad B\in M_{n\times p}(\R), \]
+    <p>então</p>
+    \[ AB\in M_{m\times p}(\R). \]
+    <p>O elemento $ij$ é:</p>
+    \[ (AB)_{ij} = \sum_{k=1}^{n}a_{ik}b_{kj}. \]
+    <p>Cada elemento é um produto interno entre uma linha de $A$ e uma coluna de $B$.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Exemplo de produto de matrizes">
+  <header class="ft">Exemplo de produto de matrizes</header>
+  <div class="body"><div class="in">
+    \[ A= \begin{bmatrix} 1&2\\ 3&4 \end{bmatrix}, \qquad B= \begin{bmatrix} 5&6\\ 7&8 \end{bmatrix}. \]
+    <p>Então:</p>
+    \[ AB= \begin{bmatrix} 1(5)+2(7)&1(6)+2(8)\\ 3(5)+4(7)&3(6)+4(8) \end{bmatrix} \]
+    \[ = \begin{bmatrix} 19&22\\ 43&50 \end{bmatrix}. \]
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="matmul" data-title="Linha vezes coluna">
+  <header class="ft">Cada elemento de $AB$: linha vezes coluna<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag wide">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:34px">
+      <div style="display:flex;align-items:center;gap:22px;font-family:KaTeX_Main,serif;font-size:40px">
+        <span class="mat lg" data-a></span><span class="mat lg" data-b></span><span>=</span><span class="mat lg" data-c></span>
+      </div>
+      <p class="ro lg" data-cap style="min-height:1.4em;margin:0"></p>
+      <p style="margin:0;font-size:21px" class="t-mut">Em azul, a linha $i$ de $A$; em laranja, a coluna $j$ de $B$. O produto interno das duas dá $(AB)_{ij}$.</p>
+      <div class="sb" style="width:520px;height:4px;border:none"><div class="ap"><i></i></div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="A multiplicação matricial não é comutativa">
+  <header class="ft">A multiplicação matricial não é comutativa</header>
+  <div class="body"><div class="in">
+    <p>Em geral:</p>
+    \[ AB\neq BA. \]
+    <p>Além disso, pode acontecer de:</p>
+    \[ AB \]
+    <p>estar definido enquanto</p>
+    \[ BA \]
+    <p>nem sequer estiver definido.</p>
+    <div class="block alert"><div class="bt">Consequência</div><div class="bb">A ordem das matrizes em uma expressão matricial é matematicamente relevante.</div></div>
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="naocomut" data-title="AB, BA e dimensões">
+  <header class="ft">$AB$, $BA$ e as dimensões<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag wide">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+      <div style="display:flex;align-items:center;gap:22px;font-family:KaTeX_Main,serif;font-size:34px">
+        <span data-o1>$AB=$ <span class="mat md"><i>19</i><i>22</i><i>43</i><i>50</i></span></span>
+        <span data-ne style="font-size:52px;color:var(--warn);display:inline-block">$\neq$</span>
+        <span data-o2>$BA=$ <span class="mat md"><i>23</i><i>34</i><i>31</i><i>46</i></span></span>
+      </div>
+      <p data-o3 class="t-mut" style="font-size:20px;margin:0">Mesmas matrizes do slide anterior: trocar a ordem muda o resultado.</p>
+      <div style="height:1px;background:var(--line);width:780px;margin:8px 0"></div>
+      <p data-o4 style="font-size:22px;margin:0">Agora com $A\in M_{2\times3}(\R)$ e $B\in M_{3\times1}(\R)$:</p>
+      <div class="dimline" data-l1>$AB$: $(2\times$<span class="inner" data-i1>$3)(3$</span>$\times1)$ <span data-r1></span></div>
+      <div class="dimline" data-l2>$BA$: $(3\times$<span class="inner" data-i2>$1)(2$</span>$\times3)$ <span data-r2></span></div>
+      <div class="sb" style="width:520px;height:4px;border:none"><div class="ap"><i></i></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= TRANSFORMAÇÕES ================= -->
+<section class="slide sec-slide" data-sec="Matrizes como transformações lineares"></section>
+
+<section class="slide" data-title="Transformação linear">
+  <header class="ft">Transformação linear</header>
+  <div class="body"><div class="in">
+    <p>Sejam $V$ e $W$ espaços vetoriais.</p>
+    <p>Uma função</p>
+    \[ T:V\to W \]
+    <p>é linear quando:</p>
+    \[ T(\vet{u}+\vet{v}) = T(\vet{u})+T(\vet{v}) \]
+    <p>e</p>
+    \[ T(\alpha\vet{u}) = \alpha T(\vet{u}). \]
+    <p>Equivalentemente:</p>
+    \[ T(\alpha\vet{u}+\beta\vet{v}) = \alpha T(\vet{u})+\beta T(\vet{v}). \]
+  </div></div>
+</section>
+
+<section class="slide" data-title="Exemplo de transformação linear">
+  <header class="ft">Exemplo de transformação linear</header>
+  <div class="body"><div class="in">
+    <p>Considere:</p>
+    \[ T:\R^2\to\R^2 \]
+    <p>definida por</p>
+    \[ T \begin{pmatrix} x\\y \end{pmatrix} = \begin{pmatrix} 2x\\ 3y \end{pmatrix}. \]
+    <p>Sua matriz na base canônica é:</p>
+    \[ A= \begin{bmatrix} 2&0\\ 0&3 \end{bmatrix}. \]
+    <p>Portanto:</p>
+    \[ T(\vet{x})=A\vet{x}. \]
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="tl" data-title="T(x, y) = (2x, 3y) no plano">
+  <header class="ft">$T(x,y)=(2x,3y)$ agindo no plano<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="640" data-h="480"></canvas><div class="ap"><i></i></div></div>
+    <div class="side">
+      <ol class="phases">
+        <li data-t="0">A grade do plano, a base canônica $\vet{e}_1,\vet{e}_2$ e o vetor $\vet{x}=(1,1)$.</li>
+        <li data-t="1">$T$ estica a direção $x$ por $2$ e a direção $y$ por $3$.</li>
+        <li data-t="3">$T(\vet{e}_1)=(2,0)$ e $T(\vet{e}_2)=(0,3)$ são as colunas de $A$; $T(\vet{x})=(2,3)$.</li>
+        <li data-t="5.5">O quadrado unitário virou um retângulo de área $6=\det A$.</li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide anim" data-lab="transforma" data-title="Laboratório: transformações lineares">
+  <header class="ft">Laboratório: transformações lineares no plano<span class="chip labc">interativo</span></header>
+  <div class="body"><div class="ag drag">
+    <div class="sb"><canvas data-w="600" data-h="490"></canvas></div>
+    <div class="side lab-ui" style="gap:9px;font-size:17px">
+      <div class="row" style="gap:5px">
+        <button class="lb" data-p="id">Identidade</button><button class="lb" data-p="esc">Escala</button><button class="lb" data-p="rot">Rotação</button>
+        <button class="lb" data-p="cish">Cisalhamento horizontal</button><button class="lb" data-p="cisv">Cisalhamento vertical</button>
+        <button class="lb" data-p="refx">Reflexão no eixo x</button><button class="lb" data-p="refy">Reflexão no eixo y</button><button class="lb" data-p="refd">Reflexão em y = x</button><button class="lb" data-p="proj">Projeção no eixo x</button>
+      </div>
+      <div data-fam="esc" hidden>
+        <div class="ctl"><label><span>$s_x$</span><output data-o="sx"></output></label><input type="range" min="-2" max="3" step="0.1" value="2" data-r="sx" aria-label="sx"></div>
+        <div class="ctl"><label><span>$s_y$</span><output data-o="sy"></output></label><input type="range" min="-2" max="3" step="0.1" value="3" data-r="sy" aria-label="sy"></div>
+      </div>
+      <div data-fam="rot" hidden><div class="ctl"><label><span>Ângulo $\theta$</span><output data-o="th"></output></label><input type="range" min="-180" max="180" step="5" value="45" data-r="th" aria-label="theta"></div></div>
+      <div data-fam="cis" hidden><div class="ctl"><label><span>Fator $k$</span><output data-o="k"></output></label><input type="range" min="-2" max="2" step="0.1" value="1" data-r="k" aria-label="k"></div></div>
+      <div class="row" style="gap:12px"><span style="font-family:KaTeX_Math,serif;font-style:italic;font-size:24px">A</span>
+        <span class="mat inp" style="--cols:2"><input class="num" type="number" step="0.1" data-k="0" aria-label="a11"><input class="num" type="number" step="0.1" data-k="1" aria-label="a12"><input class="num" type="number" step="0.1" data-k="2" aria-label="a21"><input class="num" type="number" step="0.1" data-k="3" aria-label="a22"></span>
+        <button class="lb primary" data-anim>Animar desde $I$</button></div>
+      <div class="ro" data-ro style="font-size:19px"></div>
+      <p class="t-mut" style="margin:0;font-size:15px">Clique ou arraste no plano para escolher o vetor $\vet{x}$.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Matriz de uma transformação linear">
+  <header class="ft">Matriz de uma transformação linear</header>
+  <div class="body"><div class="in">
+    <p>Se</p>
+    \[ T:\Rn\to\Rm \]
+    <p>é linear, então existe uma matriz</p>
+    \[ A\in M_{m\times n}(\R) \]
+    <p>tal que</p>
+    \[ T(\vet{x})=A\vet{x}. \]
+    <p>Além disso, as colunas de $A$ são:</p>
+    \[ A= \begin{bmatrix} \vert&\vert&&\vert\\ T(\vet{e}_1)&T(\vet{e}_2)&\cdots&T(\vet{e}_n)\\ \vert&\vert&&\vert \end{bmatrix}. \]
+    <p>A transformação é completamente determinada por sua ação sobre uma base.</p>
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="colunas" data-title="Basta saber para onde vai a base">
+  <header class="ft">Basta saber para onde vai a base<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="640" data-h="480"></canvas><div class="ap"><i></i></div></div>
+    <div class="side">
+      <p>\[ A=\begin{bmatrix} \color{#1F6FB2}1.5&\color{#EB811B}-0.5\\ \color{#1F6FB2}0.5&\color{#EB811B}1\end{bmatrix} \]</p>
+      <ol class="phases">
+        <li data-t="0">A base canônica $\vet{e}_1$, $\vet{e}_2$.</li>
+        <li data-t="0.8">$\vet{e}_1$ vai para $T(\vet{e}_1)=(1.5,\,0.5)$: a primeira coluna.</li>
+        <li data-t="2.3">$\vet{e}_2$ vai para $T(\vet{e}_2)=(-0.5,\,1)$: a segunda coluna.</li>
+        <li data-t="4">Qualquer vetor é combinação da base: $\vet{x}=2\vet{e}_1+\vet{e}_2$.</li>
+        <li data-t="5.2">Por linearidade, $T(\vet{x})=2T(\vet{e}_1)+T(\vet{e}_2)=(2.5,\,2)$.</li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Composição de transformações">
+  <header class="ft">Composição de transformações</header>
+  <div class="body"><div class="in">
+    <p>Se:</p>
+    \[ T(\vet{x})=A\vet{x} \]
+    <p>e</p>
+    \[ S(\vet{x})=B\vet{x}, \]
+    <p>então a composição $S\circ T$ é:</p>
+    \[ (S\circ T)(\vet{x}) = B(A\vet{x}) = (BA)\vet{x}. \]
+    <p>Logo:</p>
+    \[ \boxed{ [S\circ T]=BA } \]
+    <p>na base considerada.</p>
+    <div class="block alert"><div class="bt">Atenção</div><div class="bb">A ordem da composição corresponde à ordem inversa de leitura dos fatores.</div></div>
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="composicao" data-title="A ordem da composição importa">
+  <header class="ft">A ordem da composição importa<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><div class="duo">
+      <figure><canvas data-w="380" data-h="400"></canvas><figcaption>Primeiro $T$, depois $S$</figcaption></figure>
+      <figure><canvas data-w="380" data-h="400"></canvas><figcaption>Primeiro $S$, depois $T$</figcaption></figure>
+    </div><div class="ap"><i></i></div></div>
+    <div class="side" style="font-size:20px">
+      <p>$T$: rotação de $90^\circ$, $A=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$</p>
+      <p>$S$: cisalhamento, $B=\begin{bmatrix}1&1\\0&1\end{bmatrix}$</p>
+      <p>\[ [S\circ T]=BA=\begin{bmatrix}1&-1\\1&0\end{bmatrix} \]</p>
+      <p>\[ [T\circ S]=AB=\begin{bmatrix}0&-1\\1&1\end{bmatrix} \]</p>
+      <p class="t-mut">Mesmas peças, ordens diferentes, figuras finais diferentes.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= NÚCLEO ================= -->
+<section class="slide sec-slide" data-sec="Núcleo, imagem e posto"></section>
+
+<section class="slide" data-title="Núcleo">
+  <header class="ft">Núcleo</header>
+  <div class="body"><div class="in">
+    <p>Para uma transformação linear</p>
+    \[ T:V\to W, \]
+    <p>o núcleo é:</p>
+    \[ \ker(T) = \{\vet{v}\in V:T(\vet{v})=\vet{0}\}. \]
+    <p>Se</p>
+    \[ T(\vet{x})=A\vet{x}, \]
+    <p>então:</p>
+    \[ \ker(T) = \{\vet{x}:A\vet{x}=\vet{0}\}. \]
+    <p>O núcleo é sempre um subespaço do domínio.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Imagem">
+  <header class="ft">Imagem</header>
+  <div class="body"><div class="in">
+    <p>A imagem de $T$ é:</p>
+    \[ \operatorname{Im}(T) = \{T(\vet{v}):\vet{v}\in V\}. \]
+    <p>Para:</p>
+    \[ T(\vet{x})=A\vet{x}, \]
+    <p>a imagem é o espaço gerado pelas colunas de $A$:</p>
+    \[ \operatorname{Im}(T) = \spanv{\vet{c}_1,\ldots,\vet{c}_n}. \]
+    <p>Assim, a imagem coincide com o espaço coluna da matriz.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Posto">
+  <header class="ft">Posto</header>
+  <div class="body"><div class="in">
+    <p>O posto de uma matriz é a dimensão de seu espaço coluna:</p>
+    \[ \posto(A) = \dim(\operatorname{Im}(T)). \]
+    <p>Equivalentemente:</p>
+    \[ \posto(A) = \text{número máximo de colunas linearmente independentes}. \]
+    <p>O posto mede quantas direções independentes sobrevivem à transformação.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Teorema posto–nulidade">
+  <header class="ft">Teorema posto–nulidade</header>
+  <div class="body"><div class="in">
+    <p>Para uma transformação linear</p>
+    \[ T:\Rn\to\Rm, \]
+    <p>temos:</p>
+    \[ \boxed{ \dim(\ker T)+\dim(\operatorname{Im}T)=n } \]
+    <p>ou, para uma matriz $A\in M_{m\times n}(\R)$,</p>
+    \[ \boxed{ \nul(A)+\posto(A)=n. } \]
+    <p>Esse resultado conecta diretamente o núcleo, a imagem e a dimensão do domínio.</p>
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="nucleo" data-title="Núcleo e imagem de [1 2; 2 4]">
+  <header class="ft">Núcleo e imagem de uma matriz de posto 1<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="640" data-h="480"></canvas><div class="ap"><i></i></div></div>
+    <div class="side">
+      <p>\[ A=\begin{bmatrix}1&2\\2&4\end{bmatrix} \]</p>
+      <ol class="phases">
+        <li data-t="0">Pontos do domínio $\R^2$. Em vermelho, a reta $x+2y=0$.</li>
+        <li data-t="1.2">Aplicando $A$, todo o plano cai sobre a reta $\operatorname{Im}(A)=\spanv{(1,2)}$.</li>
+        <li data-t="3.5">Os pontos vermelhos vão todos para $\vet{0}$: $\ker(A)=\spanv{(-2,1)}$.</li>
+        <li data-t="5">$\nul(A)+\posto(A)=1+1=2=n$.</li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide anim" data-lab="transform" data-title="Laboratório de transformações">
+  <header class="ft">Laboratório: núcleo, imagem e posto no plano<span class="chip labc">interativo</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="600" data-h="480"></canvas></div>
+    <div class="side lab-ui" style="gap:9px">
+      <div class="row" style="gap:5px">
+        <button class="lb" data-m="1,0,0,1">Identidade</button><button class="lb" data-m="2,0,0,3">Escala</button><button class="lb" data-m="1,1,0,1">Cisalhamento</button><button class="lb" data-m="-1,0,0,1">Reflexão</button><button class="lb" data-m="rot">Rotação</button><button class="lb" data-m="1,2,2,4">Posto 1</button><button class="lb" data-m="0,0,0,0">Nula</button>
+      </div>
+      <div class="ctl"><label><span>Ângulo da rotação $\theta$</span><output data-tho>45°</output></label><input type="range" min="-180" max="180" step="5" value="45" data-th aria-label="theta"></div>
+      <div class="row" style="gap:12px"><span style="font-family:KaTeX_Math,serif;font-style:italic;font-size:24px">A</span>
+        <span class="mat inp" style="--cols:2"><input class="num" type="number" step="0.1" data-k="0" aria-label="a11"><input class="num" type="number" step="0.1" data-k="1" aria-label="a12"><input class="num" type="number" step="0.1" data-k="2" aria-label="a21"><input class="num" type="number" step="0.1" data-k="3" aria-label="a22"></span>
+        <button class="lb primary" data-anim>Animar desde $I$</button></div>
+      <dl class="kv" data-info></dl>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= SISTEMAS ================= -->
+<section class="slide sec-slide" data-sec="Sistemas lineares"></section>
+
+<section class="slide" data-title="Sistema linear na forma matricial">
+  <header class="ft">Sistema linear na forma matricial</header>
+  <div class="body"><div class="in">
+    <p>Considere:</p>
+    \[ \begin{cases} 2x+y=5\\ x-y=1 \end{cases}. \]
+    <p>Podemos escrever:</p>
+    \[ \begin{bmatrix} 2&1\\ 1&-1 \end{bmatrix} \begin{bmatrix} x\\y \end{bmatrix} = \begin{bmatrix} 5\\1 \end{bmatrix}. \]
+    <p>Em geral:</p>
+    \[ A\vet{x}=\vet{b}. \]
+    <p>Resolver o sistema significa encontrar $\vet{x}$ que satisfaz essa igualdade.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Interpretação geométrica">
+  <header class="ft">Interpretação geométrica</header>
+  <div class="body"><div class="in">
+    <p>Em $\R^2$, cada equação linear representa uma reta.</p>
+    <p>As possibilidades são:</p>
+    <ul><li>uma única interseção;</li><li>nenhuma interseção;</li><li>infinitas interseções.</li></ul>
+    <p>Algebricamente, isso corresponde aos diferentes comportamentos do sistema $A\vet{x}=\vet{b}$.</p>
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="tres" data-title="Os três casos">
+  <header class="ft">Os três casos de um sistema $2\times2$<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="trio">
+    <figure><div class="sb"><canvas data-w="370" data-h="340"></canvas></div><figcaption>Uma única interseção<br><span class="t-mut" style="font-size:17px">$\det A\neq0$</span></figcaption></figure>
+    <figure><div class="sb"><canvas data-w="370" data-h="340"></canvas></div><figcaption>Nenhuma interseção<br><span class="t-mut" style="font-size:17px">retas paralelas distintas</span></figcaption></figure>
+    <figure><div class="sb"><canvas data-w="370" data-h="340"></canvas><div class="ap"><i></i></div></div><figcaption>Infinitas interseções<br><span class="t-mut" style="font-size:17px">a mesma reta duas vezes</span></figcaption></figure>
+  </div></div>
+</section>
+
+<section class="slide anim" data-lab="sistemas" data-title="Experimente: classifique o sistema">
+  <header class="ft">Experimente: classifique o sistema<span class="chip labc">interativo</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="600" data-h="480"></canvas></div>
+    <div class="side lab-ui">
+      <div class="row"><button class="lb" data-sy="2,1,5,1,-1,1">Única solução</button><button class="lb" data-sy="1,-1,1,2,-2,6">Nenhuma</button><button class="lb" data-sy="1,-1,1,2,-2,2">Infinitas</button></div>
+      <div style="display:grid;grid-template-columns:auto auto auto auto auto;gap:8px 6px;align-items:center;justify-content:start;font-family:KaTeX_Main,serif;font-size:21px">
+        <input class="num" type="number" step="0.5" data-k="0" aria-label="a1" style="border-color:#1F6FB2"><span><i>x</i> +</span><input class="num" type="number" step="0.5" data-k="1" aria-label="b1" style="border-color:#1F6FB2"><span><i>y</i> =</span><input class="num" type="number" step="0.5" data-k="2" aria-label="c1" style="border-color:#1F6FB2">
+        <input class="num" type="number" step="0.5" data-k="3" aria-label="a2" style="border-color:#EB811B"><span><i>x</i> +</span><input class="num" type="number" step="0.5" data-k="4" aria-label="b2" style="border-color:#EB811B"><span><i>y</i> =</span><input class="num" type="number" step="0.5" data-k="5" aria-label="c2" style="border-color:#EB811B">
+      </div>
+      <div data-out></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Eliminação de Gauss">
+  <header class="ft">Eliminação de Gauss</header>
+  <div class="body"><div class="in">
+    <p>Para resolver sistemas lineares, podemos aplicar operações elementares às linhas:</p>
+    <ol><li>trocar duas linhas;</li><li>multiplicar uma linha por escalar não nulo;</li><li>adicionar a uma linha um múltiplo de outra.</li></ol>
+    <p>Essas operações preservam o conjunto de soluções do sistema.</p>
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="gauss" data-title="Gauss no sistema 2x + y = 5, x − y = 1">
+  <header class="ft">Eliminação de Gauss no sistema do exemplo<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="620" data-h="480"></canvas><div class="ap"><i></i></div></div>
+    <div class="side">
+      <p style="text-align:center;margin-bottom:.5em"><span class="mat md" data-m style="--cols:3"></span></p>
+      <ol class="phases">
+        <li data-t="0">Sistema original</li>
+        <li data-t="2">$L_1\leftrightarrow L_2$</li>
+        <li data-t="4">$L_2\leftarrow L_2-2L_1$</li>
+        <li data-t="6">$L_2\leftarrow \tfrac13 L_2$</li>
+        <li data-t="8">$L_1\leftarrow L_1+L_2$, logo $x=2$, $y=1$.</li>
+      </ol>
+      <p class="t-mut" style="font-size:18px">As retas giram a cada passo, mas sempre em torno de $(2,1)$: o conjunto solução não muda.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= DETERMINANTE ================= -->
+<section class="slide sec-slide" data-sec="Determinante e inversa"></section>
+
+<section class="slide" data-title="Determinante de uma matriz 2×2">
+  <header class="ft">Determinante de uma matriz $2\times2$</header>
+  <div class="body"><div class="in">
+    <p>Se:</p>
+    \[ A= \begin{bmatrix} a&b\\ c&d \end{bmatrix}, \]
+    <p>então:</p>
+    \[ \det(A)=ad-bc. \]
+    <p>Exemplo:</p>
+    \[ \det \begin{bmatrix} 2&3\\ 1&4 \end{bmatrix} = 8-3=5. \]
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="det" data-title="Determinante como área">
+  <header class="ft">O determinante como área com sinal<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="640" data-h="480"></canvas><div class="ap"><i></i></div></div>
+    <div class="side">
+      <ol class="phases">
+        <li data-t="0">O quadrado unitário tem área $1$.</li>
+        <li data-t="0.5">Aplicando $A=\begin{bmatrix}2&3\\1&4\end{bmatrix}$, ele vira o paralelogramo das colunas: área $5$.</li>
+        <li data-t="3">Girando a coluna $\vet{c}_2$, o determinante muda continuamente.</li>
+        <li data-t="4.6">Quando $\vet{c}_1\parallel\vet{c}_2$, $\det=0$ e a área some.</li>
+        <li data-t="5.4">Com $\det<0$ a orientação se inverte (em vermelho).</li>
+      </ol>
+      <p class="ro" data-ro></p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Invertibilidade">
+  <header class="ft">Invertibilidade</header>
+  <div class="body"><div class="in">
+    <p>Para uma matriz quadrada $A$:</p>
+    \[ A^{-1}A=AA^{-1}=I \]
+    <p>quando a inversa existe.</p>
+    <p>Uma condição fundamental é:</p>
+    \[ \boxed{ A\text{ é invertível} \iff \det(A)\neq0. } \]
+    <p>Equivalentemente:</p>
+    \[ A\vet{x}=\vet{0} \]
+    <p>possui apenas a solução trivial.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Fórmula da inversa 2×2">
+  <header class="ft">Fórmula da inversa $2\times2$</header>
+  <div class="body"><div class="in">
+    <p>Para</p>
+    \[ A= \begin{bmatrix} a&b\\ c&d \end{bmatrix}, \]
+    <p>com</p>
+    \[ ad-bc\neq0, \]
+    <p>temos:</p>
+    \[ A^{-1} = \frac{1}{ad-bc} \begin{bmatrix} d&-b\\ -c&a \end{bmatrix}. \]
+    <p>A fórmula é útil para matrizes pequenas; para computação numérica, métodos específicos são preferíveis.</p>
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="inversa" data-title="A⁻¹ desfaz A">
+  <header class="ft">$A^{-1}$ desfaz o que $A$ fez<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="640" data-h="480"></canvas><div class="ap"><i></i></div></div>
+    <div class="side">
+      <p>\[ A=\begin{bmatrix}2&3\\1&4\end{bmatrix},\quad A^{-1}=\frac15\begin{bmatrix}4&-3\\-1&2\end{bmatrix} \]</p>
+      <ol class="phases">
+        <li data-t="0">O plano original e o vetor $\vet{x}=(1,1)$.</li>
+        <li data-t="0.8">Aplicando $A$: $A\vet{x}=(5,5)$.</li>
+        <li data-t="3.4">Aplicando $A^{-1}$: tudo volta ao lugar.</li>
+        <li data-t="5">$A^{-1}A\vet{x}=I\vet{x}=\vet{x}$.</li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide anim" data-lab="detinv" data-title="Experimente: arraste as colunas">
+  <header class="ft">Experimente: determinante e inversa<span class="chip labc">interativo</span></header>
+  <div class="body"><div class="ag drag">
+    <div class="sb"><canvas data-w="620" data-h="480"></canvas></div>
+    <div class="side lab-ui">
+      <p style="margin:0;font-size:18px" class="t-mut">Arraste as pontas das colunas $\vet{c}_1$ e $\vet{c}_2$, ou digite os valores. Tente deixá-las paralelas.</p>
+      <div class="row" style="gap:12px"><span style="font-family:KaTeX_Math,serif;font-style:italic;font-size:24px">A</span>
+        <span class="mat inp" style="--cols:2"><input class="num" type="number" step="0.5" data-k="0" aria-label="a"><input class="num" type="number" step="0.5" data-k="1" aria-label="b"><input class="num" type="number" step="0.5" data-k="2" aria-label="c"><input class="num" type="number" step="0.5" data-k="3" aria-label="d"></span>
+        <button class="lb" data-ex>Exemplo do slide</button></div>
+      <div class="ro" data-ro></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= APLICAÇÕES ================= -->
+<section class="slide sec-slide" data-sec="Aplicações em Computação"></section>
+
+<section class="slide" data-title="Vetores em jogos">
+  <header class="ft">Vetores em jogos</header>
+  <div class="body"><div class="in">
+    <p>Uma posição em um jogo 2D pode ser:</p>
+    \[ \vet{p}= \begin{bmatrix} x\\y \end{bmatrix}. \]
+    <p>Uma velocidade:</p>
+    \[ \vet{v}= \begin{bmatrix} v_x\\v_y \end{bmatrix}. \]
+    <p>Uma atualização simples é:</p>
+    \[ \vet{p}_{t+\Delta t} = \vet{p}_t+\Delta t\,\vet{v}. \]
+    <p>Aqui a matemática é exatamente a operação de soma e multiplicação por escalar em $\R^2$.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Direção de movimento">
+  <header class="ft">Direção de movimento</header>
+  <div class="body"><div class="in">
+    <p>Dadas as posições:</p>
+    \[ \vet{p}_{\text{NPC}} = \begin{bmatrix} 4\\2 \end{bmatrix}, \qquad \vet{p}_{\text{alvo}} = \begin{bmatrix} 10\\10 \end{bmatrix}, \]
+    <p>o vetor direção é:</p>
+    \[ \vet{d} = \vet{p}_{\text{alvo}} - \vet{p}_{\text{NPC}} = \begin{bmatrix} 6\\8 \end{bmatrix}. \]
+    <p>A direção unitária é:</p>
+    \[ \hat{\vet{d}} = \frac{\vet{d}}{\norma{\vet{d}}} = \begin{bmatrix} 0.6\\0.8 \end{bmatrix}. \]
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="npc" data-title="O NPC vai até o alvo">
+  <header class="ft">O NPC vai até o alvo<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="640" data-h="480"></canvas><div class="ap"><i></i></div></div>
+    <div class="side">
+      <ol class="phases">
+        <li data-t="0">$\vet{p}_{\text{NPC}}=(4,2)$ e $\vet{p}_{\text{alvo}}=(10,10)$.</li>
+        <li data-t="1">$\vet{d}=\vet{p}_{\text{alvo}}-\vet{p}_{\text{NPC}}=(6,8)$.</li>
+        <li data-t="2.6">$\norma{\vet{d}}=10$, então $\hat{\vet{d}}=(0.6,\,0.8)$.</li>
+        <li data-t="4">Com $s=2$: $\vet{v}=s\hat{\vet{d}}=(1.2,\,1.6)$.</li>
+        <li data-t="4.5">A cada $\Delta t=0.5$: $\vet{p}\leftarrow\vet{p}+\Delta t\,\vet{v}$.</li>
+      </ol>
+      <p class="ro" data-ro></p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Campo de visão">
+  <header class="ft">Campo de visão</header>
+  <div class="body"><div class="in">
+    <p>Se $\hat{\vet{f}}$ é a direção para a qual o personagem olha e $\hat{\vet{d}}$ é a direção do alvo:</p>
+    \[ \hat{\vet{f}}\cdot\hat{\vet{d}} = \cos\theta. \]
+    <p>Assim, comparar o produto escalar com um limiar permite decidir se o alvo está dentro de determinado campo de visão.</p>
+    <div class="block"><div class="bt">Conceitos envolvidos</div><div class="bb">Produto interno + norma + ângulo + vetores unitários.</div></div>
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="fov" data-title="Testando o campo de visão">
+  <header class="ft">Testando o campo de visão com produto interno<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="620" data-h="480"></canvas><div class="ap"><i></i></div></div>
+    <div class="side">
+      <p>Abertura de $90^\circ$: o alvo é visível quando</p>
+      <p>\[ \hat{\vet{f}}\cdot\hat{\vet{d}}\ \ge\ \cos 45^\circ\approx 0.707 \]</p>
+      <table class="rt" data-tab></table>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide anim" data-lab="jogo" data-title="Experimente: NPC com campo de visão">
+  <header class="ft">Experimente: NPC com campo de visão<span class="chip labc">interativo</span></header>
+  <div class="body"><div class="ag drag">
+    <div class="sb"><canvas data-w="660" data-h="470"></canvas></div>
+    <div class="side lab-ui" style="gap:10px">
+      <p style="margin:0;font-size:17px" class="t-mut">O NPC patrulha girando. Quando $\hat{\vet{f}}\cdot\hat{\vet{d}}\ge\cos(\text{abertura}/2)$, ele vê o alvo e persegue. Clique ou arraste para mover o alvo.</p>
+      <div class="ctl"><label><span>Velocidade máxima $s$</span><output data-so></output></label><input type="range" min="0.5" max="6" step="0.5" value="2.5" data-s aria-label="s"></div>
+      <div class="ctl"><label>Abertura do campo de visão<output data-fo></output></label><input type="range" min="20" max="180" step="5" value="90" data-f aria-label="abertura"></div>
+      <div class="row"><button class="lb" data-reset>Exemplo do slide</button></div>
+      <dl class="kv" data-info></dl>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Transformações geométricas">
+  <header class="ft">Transformações geométricas</header>
+  <div class="body"><div class="in">
+    <p>Uma transformação linear pode representar:</p>
+    <ul><li>escala;</li><li>rotação;</li><li>reflexão;</li><li>cisalhamento.</li></ul>
+    <p>Exemplo de escala:</p>
+    \[ S= \begin{bmatrix} s_x&0\\ 0&s_y \end{bmatrix}. \]
+    <p>Exemplo de rotação:</p>
+    \[ R(\theta)= \begin{bmatrix} \cos\theta&-\sin\theta\\ \sin\theta&\cos\theta \end{bmatrix}. \]
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="geo" data-title="Escala, rotação, reflexão e cisalhamento">
+  <header class="ft">Escala, rotação, reflexão e cisalhamento<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="640" data-h="480"></canvas><div class="ap"><i></i></div></div>
+    <div class="side">
+      <ol class="phases">
+        <li data-t="0">Escala com $s_x=1.5$, $s_y=0.7$</li>
+        <li data-t="3">Rotação $R(45^\circ)$</li>
+        <li data-t="6">Reflexão no eixo $y$</li>
+        <li data-t="9">Cisalhamento horizontal</li>
+      </ol>
+      <p class="ro" data-ro style="text-align:center;font-size:24px;min-height:4em"></p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Matrizes em Machine Learning">
+  <header class="ft">Matrizes em Machine Learning</header>
+  <div class="body"><div class="in">
+    <p>Considere $n$ exemplos e $p$ atributos.</p>
+    <p>Organizamos os dados como:</p>
+    \[ X\in M_{n\times p}(\R). \]
+    <p>Uma linha corresponde a um exemplo:</p>
+    \[ \vet{x}_i^T. \]
+    <p>Uma coluna corresponde a um atributo.</p>
+    <p>Assim:</p>
+    \[ X= \begin{bmatrix} - & \vet{x}_1^T & -\\ - & \vet{x}_2^T & -\\ &\vdots&\\ - & \vet{x}_n^T & - \end{bmatrix}. \]
+  </div></div>
+</section>
+
+<section class="slide" data-title="Regressão linear">
+  <header class="ft">Regressão linear</header>
+  <div class="body"><div class="in">
+    <p>Na regressão linear:</p>
+    \[ \hat{\vet{y}} = X\vet{w}. \]
+    <p>Se:</p>
+    \[ X\in M_{n\times p}(\R), \qquad \vet{w}\in\Rp, \]
+    <p>então:</p>
+    \[ \hat{\vet{y}}\in\Rn. \]
+    <p>Cada componente é:</p>
+    \[ \hat{y}_i = \vet{x}_i^T\vet{w}. \]
+    <p>Uma única multiplicação matricial produz as previsões de todos os exemplos.</p>
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="regressao" data-title="Ajustando ŷ = Xw">
+  <header class="ft">Ajustando $\hat{\vet{y}}=X\vet{w}$ aos dados<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="600" data-h="480"></canvas><div class="ap"><i></i></div></div>
+    <div class="side" style="font-size:19px">
+      <p>Cada linha de $X$ é $\vet{x}_i^T=[1\ \ x_i]$ e $\vet{w}=(w_0,w_1)$. Os pesos caminham até a solução de mínimos quadrados e os resíduos (tracejados) encolhem.</p>
+      <table class="rt" data-tab></table>
+      <p class="ro" data-ro style="margin-top:.4em"></p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Redes neurais">
+  <header class="ft">Redes neurais</header>
+  <div class="body"><div class="in">
+    <p>Uma camada de uma rede neural pode ser escrita como:</p>
+    \[ \vet{z} = W\vet{x}+\vet{b}. \]
+    <p>Depois:</p>
+    \[ \vet{a}=f(\vet{z}). \]
+    <p>Em cada camada aparecem:</p>
+    <ul><li>vetor de entrada;</li><li>matriz de pesos;</li><li>vetor de bias;</li><li>função de ativação.</li></ul>
+    <p>A álgebra linear fornece a estrutura matemática do cálculo.</p>
+  </div></div>
+</section>
+
+<section class="slide anim" data-anim="rede" data-title="Sinal passando por uma camada">
+  <header class="ft">Um sinal atravessando uma camada<span class="chip">exemplo animado</span></header>
+  <div class="body"><div class="ag">
+    <div class="sb"><canvas data-w="640" data-h="480"></canvas><div class="ap"><i></i></div></div>
+    <div class="side" style="font-size:19px">
+      <p>\[ W=\begin{bmatrix}0.9&-0.6&0.4\\-0.3&0.8&0.7\end{bmatrix},\ \vet{b}=\begin{bmatrix}0.1\\-0.2\end{bmatrix},\ f=\mathrm{ReLU} \]</p>
+      <p>A entrada $\vet{x}$ varia com o tempo. A espessura de cada ligação é $|w_{ij}|$: azul para peso positivo, laranja para negativo.</p>
+      <p class="ro" data-ro></p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= SÍNTESE ================= -->
+<section class="slide sec-slide" data-sec="Síntese conceitual"></section>
+
+<section class="slide" data-title="Da definição à aplicação">
+  <header class="ft">Da definição à aplicação</header>
+  <div class="body"><div class="in center" style="font-size:30px">
+    \[ \boxed{\text{Vetores}} \;\longrightarrow\; \boxed{\text{Combinações lineares}} \;\longrightarrow\; \boxed{\text{Base e dimensão}} \]
+    \[ \Downarrow \]
+    \[ \boxed{\text{Transformações lineares}} \;\longrightarrow\; \boxed{\text{Matrizes}} \]
+    \[ \Downarrow \]
+    \[ \boxed{\text{Computação gráfica e Machine Learning}} \]
+  </div></div>
+</section>
+
+<section class="slide" data-title="Resumo">
+  <header class="ft">Resumo</header>
+  <div class="body"><div class="in">
+    <ul>
+      <li>Um vetor em $\Rn$ possui $n$ componentes.</li>
+      <li>$\Rn$ é um espaço vetorial sobre $\R$.</li>
+      <li>Combinações lineares geram subespaços.</li>
+      <li>Uma base é um conjunto gerador linearmente independente.</li>
+      <li>A dimensão é o número de elementos de uma base.</li>
+      <li>O produto interno permite definir norma, distância e ortogonalidade.</li>
+      <li>Matrizes pertencem a espaços vetoriais próprios.</li>
+      <li>O produto matriz–vetor é uma combinação linear das colunas.</li>
+      <li>Matrizes representam transformações lineares entre espaços de dimensão finita.</li>
+      <li>Jogos e Machine Learning utilizam esses conceitos de forma sistemática.</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Exercício conceitual">
+  <header class="ft">Exercício conceitual</header>
+  <div class="body"><div class="in">
+    <p>Considere:</p>
+    \[ \vet{v}_1= \begin{bmatrix} 1\\1\\0 \end{bmatrix}, \quad \vet{v}_2= \begin{bmatrix} 1\\0\\1 \end{bmatrix}, \quad \vet{v}_3= \begin{bmatrix} 0\\1\\1 \end{bmatrix}. \]
+    <p>Determine:</p>
+    <ol><li>se os vetores são linearmente independentes;</li><li>o espaço gerado por eles;</li><li>a dimensão desse espaço.</li></ol>
+  </div></div>
+</section>
+
+<section class="slide sol" data-sol="1" data-title="Solução: exercício conceitual">
+  <header class="ft">Solução: exercício conceitual<span class="chip solc">solução</span></header>
+  <div class="body"><div class="in">
+    <p>Colocamos os vetores como colunas e calculamos o determinante pela primeira linha:</p>
+    \[ \det\begin{bmatrix}1&1&0\\1&0&1\\0&1&1\end{bmatrix} = 1(0\cdot1-1\cdot1)-1(1\cdot1-1\cdot0)+0 = -2\neq0. \]
+    <ol>
+      <li>Os vetores são linearmente independentes.</li>
+      <li>Eles geram todo o $\R^3$: $\spanv{\vet{v}_1,\vet{v}_2,\vet{v}_3}=\R^3$.</li>
+      <li>A dimensão do espaço gerado é $3$; em particular, $\{\vet{v}_1,\vet{v}_2,\vet{v}_3\}$ é uma base de $\R^3$.</li>
+    </ol>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Exercício de matriz">
+  <header class="ft">Exercício de matriz</header>
+  <div class="body"><div class="in">
+    <p>Considere:</p>
+    \[ A= \begin{bmatrix} 1&2\\ 2&4 \end{bmatrix}. \]
+    <p>Determine:</p>
+    <ol><li>$\det(A)$;</li><li>o posto de $A$;</li><li>se $A$ é invertível;</li><li>o núcleo de $A$;</li><li>a imagem de $A$.</li></ol>
+  </div></div>
+</section>
+
+<section class="slide sol" data-sol="2" data-title="Solução: exercício de matriz">
+  <header class="ft">Solução: exercício de matriz<span class="chip solc">solução</span></header>
+  <div class="body"><div class="in">
+    <ol>
+      <li>$\det(A)=1\cdot4-2\cdot2=0$.</li>
+      <li>A segunda coluna é o dobro da primeira, logo $\posto(A)=1$.</li>
+      <li>Como $\det(A)=0$, $A$ não é invertível.</li>
+      <li>Núcleo: $x+2y=0$, ou seja, $\ker(A)=\spanv{(-2,1)}$ e $\nul(A)=1$.</li>
+      <li>Imagem: $\operatorname{Im}(A)=\spanv{(1,2)}$, uma reta.</li>
+    </ol>
+    <p>Conferindo o teorema posto–nulidade: $\nul(A)+\posto(A)=1+1=2=n$.</p>
+    <p><button class="lb primary" data-goto="transform" data-load="[1,2,2,4]" style="font-size:19px">Ver esta matriz no laboratório de transformações</button></p>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Exercício aplicado">
+  <header class="ft">Exercício aplicado</header>
+  <div class="body"><div class="in">
+    <p>Em um jogo, a posição do jogador é $\vet{p}$ e a direção de movimento é $\hat{\vet{d}}$.</p>
+    <p>Mostre matematicamente como:</p>
+    <ol>
+      <li>obter uma direção unitária a partir de dois pontos;</li>
+      <li>obter a velocidade para uma velocidade máxima $s$;</li>
+      <li>atualizar a posição após um intervalo $\Delta t$;</li>
+      <li>verificar, por produto interno, se um alvo está dentro do campo de visão.</li>
+    </ol>
+    <div class="block"><div class="bt">Objetivo</div><div class="bb">Identificar quais estruturas de Álgebra Linear aparecem em cada etapa.</div></div>
+  </div></div>
+</section>
+
+<section class="slide sol" data-sol="3" data-title="Solução: exercício aplicado">
+  <header class="ft">Solução: exercício aplicado<span class="chip solc">solução</span></header>
+  <div class="body"><div class="in">
+    <ol>
+      <li>Direção unitária: $\vet{d}=\vet{q}-\vet{p}$ e $\hat{\vet{d}}=\vet{d}/\norma{\vet{d}}$ (subtração de vetores e norma).</li>
+      <li>Velocidade: $\vet{v}=s\,\hat{\vet{d}}$, com $\norma{\vet{v}}=s$ (multiplicação por escalar).</li>
+      <li>Atualização: $\vet{p}\leftarrow\vet{p}+\Delta t\,\vet{v}$ (combinação linear em $\R^2$).</li>
+      <li>Campo de visão: o alvo é visível se $\hat{\vet{f}}\cdot\hat{\vet{d}}\ge\cos(\alpha/2)$, onde $\alpha$ é a abertura (produto interno entre vetores unitários).</li>
+    </ol>
+    <div class="block"><div class="bt">Onde ver isso funcionando</div><div class="bb">É exatamente o que o NPC do slide “Experimente: NPC com campo de visão” executa a cada quadro.</div></div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Mensagem final">
+  <header class="ft">Mensagem final</header>
+  <div class="body"><div class="in center">
+    <p style="font-size:34px;font-weight:600">Álgebra Linear não é apenas uma coleção de fórmulas.</p>
+    <p style="margin-top:.6em">Ela fornece uma linguagem para:</p>
+    \[ \boxed{ \text{representar} \quad \text{combinar} \quad \text{transformar} \quad \text{analisar} } \]
+    <p>objetos matemáticos e dados computacionais.</p>
+  </div></div>
+</section>

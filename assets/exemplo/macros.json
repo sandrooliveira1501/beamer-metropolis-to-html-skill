@@ -1,0 +1,1 @@
+{"\\R":"\\mathbb{R}","\\Rn":"\\mathbb{R}^n","\\Rm":"\\mathbb{R}^m","\\Rp":"\\mathbb{R}^p","\\vet":"\\bm{#1}","\\mat":"\\bm{#1}","\\norma":"\\left\\lVert #1 \\right\\rVert","\\posto":"\\operatorname{posto}","\\nul":"\\operatorname{nul}","\\spanv":"\\operatorname{span}\\left\\{#1\\right\\}"}
